@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png" />
+  <link rel="stylesheet" href="./style.css" />
+
+  <title>Frontend Mentor | Password Generator App</title>
+</head>
+
+<body>
+  <main class="app">
+    <h1 class="app__title">Password Generator</h1>
+
+    <section class="password-panel" aria-label="Password generator">
+      <div class="password-output">
+        <p id="passwordResult" class="password-output__text is-placeholder">P4$5W0rD!</p>
+
+        <button id="copyButton" class="copy-button" type="button" aria-label="Copy password">
+          <span id="copyFeedback" class="copy-button__feedback" aria-live="polite"></span>
+          <span class="copy-button__icon" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <form id="generatorForm" class="generator" novalidate>
+        <div class="generator__row">
+          <label class="generator__label" for="lengthInput">Character Length</label>
+          <output id="lengthOutput" class="generator__length" for="lengthInput">10</output>
+        </div>
+
+        <input
+          id="lengthInput"
+          class="range"
+          type="range"
+          min="0"
+          max="20"
+          value="10"
+          aria-label="Character length"
+        />
+
+        <fieldset class="options">
+          <legend class="sr-only">Password options</legend>
+
+          <label class="checkbox">
+            <input id="uppercaseInput" type="checkbox" checked />
+            <span class="checkbox__box" aria-hidden="true"></span>
+            <span class="checkbox__label">Include Uppercase Letters</span>
+          </label>
+
+          <label class="checkbox">
+            <input id="lowercaseInput" type="checkbox" checked />
+            <span class="checkbox__box" aria-hidden="true"></span>
+            <span class="checkbox__label">Include Lowercase Letters</span>
+          </label>
+
+          <label class="checkbox">
+            <input id="numbersInput" type="checkbox" checked />
+            <span class="checkbox__box" aria-hidden="true"></span>
+            <span class="checkbox__label">Include Numbers</span>
+          </label>
+
+          <label class="checkbox">
+            <input id="symbolsInput" type="checkbox" />
+            <span class="checkbox__box" aria-hidden="true"></span>
+            <span class="checkbox__label">Include Symbols</span>
+          </label>
+        </fieldset>
+
+        <div id="strengthMeter" class="strength" data-level="3">
+          <span class="strength__label">Strength</span>
+
+          <div class="strength__result">
+            <strong id="strengthText" class="strength__text">MEDIUM</strong>
+
+            <div class="strength__bars" aria-hidden="true">
+              <span class="strength__bar"></span>
+              <span class="strength__bar"></span>
+              <span class="strength__bar"></span>
+              <span class="strength__bar"></span>
+            </div>
+          </div>
+        </div>
+
+        <button class="generate-button" type="submit">
+          <span>Generate</span>
+          <span class="generate-button__icon" aria-hidden="true"></span>
+        </button>
+
+        <p id="statusMessage" class="sr-only" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
