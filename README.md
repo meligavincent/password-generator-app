@@ -29,7 +29,7 @@ Users should be able to:
 
 ### Screenshot
 
-![Password generator app preview](./preview.jpg)
+![Password generator app screenshot](./screenshot.png)
 
 ### Links
 
